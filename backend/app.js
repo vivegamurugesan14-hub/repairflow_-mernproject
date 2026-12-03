@@ -16,7 +16,7 @@ app.use(express.json());
 
 // Security headers
 app.use(helmet());
-
+app.use(express.json({ limit: "10kb" }));
 // Allow frontend communication
 app.use(cors({
   origin: process.env.CLIENT_URL || "http://localhost:5173"
