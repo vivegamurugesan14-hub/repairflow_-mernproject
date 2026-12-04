@@ -1,5 +1,6 @@
 
 import express from "express";
+import upload from "../middleware/upload.js";
 
 import {
   getUsers,
@@ -17,7 +18,6 @@ const router = express.Router();
 router.get("/", getUsers);
 
 // Add user
-router.post("/", validateSchema, addUser);
 
 // Get one user
 router.get("/:id", getUser);
@@ -27,5 +27,18 @@ router.put("/:id", validateSchema, updateUser);
 
 // Delete user
 router.delete("/:id", deleteUser);
+
+router.post(
+  "/",
+  upload.single("attachment"),
+  (req, res, next) => {
+    console.log("BODY AFTER MULTER:", req.body);
+    console.log("FILE AFTER MULTER:", req.file);
+    next();
+  },
+  validateSchema,
+  addUser
+);
+
 
 export default router;

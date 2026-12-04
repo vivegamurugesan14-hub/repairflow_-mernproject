@@ -28,7 +28,16 @@ const userSchema = new mongoose.Schema({
     enum: ["admin", "technician", "customer"],
     required: true,
     default: "customer"
-  }
+  },
+  profileImageUrl: {
+  type: String,
+  default: ""
+},
+
+profileImagePublicId: {
+  type: String,
+  default: ""
+}
 
 }, {
   timestamps: true

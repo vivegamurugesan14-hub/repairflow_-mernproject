@@ -1,5 +1,6 @@
 
 import User from "../model/User.js";
+import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
 
 // GET ALL USERS
 export const getUsers = async (req, res, next) => {
@@ -17,9 +18,38 @@ export const getUsers = async (req, res, next) => {
 };
 
 // CREATE USER
-export const addUser = async (req, res, next) => {
-  try {
+ /* try {
     const user = await User.create(req.body);
+
+    res.status(201).json({
+      success: true,
+      message: "User added successfully",
+      data: user
+    });
+
+  } catch (error) {
+    next(error);
+  }*/
+ export const addUser = async (req, res, next) => {
+  try {
+    let profileImageUrl = "";
+    let profileImagePublicId = "";
+
+    if (req.file) {
+      const result = await uploadToCloudinary(req.file.buffer);
+
+      profileImageUrl = result.secure_url;
+      profileImagePublicId = result.public_id;
+    }
+
+    const user = await User.create({
+      name: req.body.name,
+      email: req.body.email,
+      phone: req.body.phone,
+      role: req.body.role,
+      profileImageUrl,
+      profileImagePublicId
+    });
 
     res.status(201).json({
       success: true,
@@ -31,6 +61,8 @@ export const addUser = async (req, res, next) => {
     next(error);
   }
 };
+
+
 
 // GET SINGLE USER
 export const getUser = async (req, res, next) => {
